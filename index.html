@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TFA Packs V4.1 (Color)</title>
+<style>
+:root{
+  --bg:#0a0f1a;
+  --ink:#e7ecf6;
+  --muted:#9fb0c6;
+  --card:#121d2b;
+  --accent:#2dd4bf;
+  --accent2:#8b5cf6;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --good:#22c55e;
+  --ring:0 0 0 2px rgba(141,97,248,.35),0 10px 30px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -30%,rgba(43,76,255,.18),transparent),radial-gradient(900px 600px at -20% 120%,rgba(45,212,191,.14),transparent),var(--bg);color:var(--ink);font:500 16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial}
+a{color:var(--accent)}
+header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(180deg,rgba(10,15,26,.9),rgba(10,15,26,.65));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.4px}
+.logo-badge{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#4f46e5,#22d3ee);box-shadow:var(--ring)}
+.pill{margin-left:auto;background:#0e1624;padding:8px 12px;border-radius:12px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.08)}
+.pill button{background:#1c2b41;border:1px solid rgba(255,255,255,.08);color:var(--ink);padding:6px 10px;border-radius:10px}
+main{max-width:980px;margin:20px auto;padding:0 14px 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tile{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;box-shadow:var(--ring);position:relative;overflow:hidden}
+.tile h3{margin:0 0 8px 0}
+nav.bottom{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  background:linear-gradient(180deg,rgba(10,15,26,.1),rgba(10,15,26,.7));
+  backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,255,255,.08);
+  display:flex;gap:8px;padding:10px;justify-content:center
+}
+nav.bottom button{background:#112038;border:1px solid rgba(255,255,255,.1);color:var(--ink);border-radius:12px;padding:10px 14px}
+nav.bottom button.active{outline:2px solid var(--accent2)}
+.btn{background:#1f2d49;border:1px solid rgba(255,255,255,.1);color:var(--ink);border-radius:12px;padding:10px 14px;cursor:pointer}
+.btn.good{background:#123b2a;border-color:rgba(34,197,94,.4)}
+.btn.warn{background:#332a12;border-color:rgba(245,158,11,.4)}
+.btn.danger{background:#3b1f23;border-color:rgba(239,68,68,.45)}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#142235;border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+hr.sep{border:none;border-top:1px dashed rgba(255,255,255,.12);margin:12px 0}
+
+.reveal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-start;justify-content:center;padding:20px;z-index:50}
+.reveal.on{display:flex}
+.reveal .panel{width:min(820px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,rgba(21,31,47,.96),rgba(21,31,47,.86));border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;box-shadow:var(--ring)}
+.card{border-radius:16px;border:1px solid rgba(255,255,255,.1);padding:14px;margin:10px 0;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02))}
+.card .name{font-weight:800;font-size:18px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tiny{font-size:12px;color:var(--muted)}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.flash.on{opacity:.85}
+.flash.gold{background:radial-gradient(600px 400px at 50% 30%,rgba(255,214,94,.9),transparent),#121006}
+.flash.silver{background:radial-gradient(600px 400px at 50% 30%,rgba(220,232,245,.9),transparent),#0f1114}
+.flash.bronze{background:radial-gradient(600px 400px at 50% 30%,rgba(180,120,70,.85),transparent),#140f0a}
+.flash.icon{background:radial-gradient(600px 400px at 50% 30%,rgba(255,255,255,.92),transparent),linear-gradient(180deg,#3a2c0d,#0f0f0f)}
+.flash.hero{background:radial-gradient(600px 400px at 50% 30%,rgba(155,28,49,.9),transparent),#14060a}
+.flash.fs{background:radial-gradient(600px 400px at 50% 30%,rgba(106,44,255,.9),transparent),#0e0a18}
+
+.hidden{display:none}
+.small{font-size:13px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.input{background:#0f1a2b;border:1px solid rgba(255,255,255,.12);color:var(--ink);border-radius:10px;padding:8px 10px;width:100%}
+label{font-size:12px;color:var(--muted)}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);z-index:60}
+.modal.on{display:flex}
+.modal .box{background:#111b2a;border:1px solid rgba(255,255,255,.12);border-radius:14px;box-shadow:var(--ring);padding:16px;width:min(780px,96vw);max-height:92vh;overflow:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo"><div class="logo-badge"></div> TFA Packs</div>
+    <div class="pill"><span id="coinSpan">0</span>
+      <button id="giftBtn">Daily +100k</button>
+    </div>
+  </div>
+</header>
+
+<main id="screen-home">
+  <div class="grid">
+    <div class="tile">
+      <h3>Store</h3>
+      <p class="tiny">Buy packs • Open rewards in <b>My Packs</b>.</p>
+      <div class="row">
+        <button class="btn" onclick="goto('store')">Open Store</button>
+        <button class="btn" onclick="goto('mypacks')">My Packs (<span id='myPacksCount'>0</span>)</button>
+      </div>
+    </div>
+    <div class="tile">
+      <h3>Club</h3>
+      <p class="tiny">Manage players & quick sell.</p>
+      <button class="btn" onclick="goto('club')">Go to Club</button>
+    </div>
+    <div class="tile">
+      <h3>Sim</h3>
+      <p class="tiny">Match simulator for rewards.</p>
+      <button class="btn" onclick="goto('sim')">Open Simulator</button>
+    </div>
+    <div class="tile">
+      <h3>Info / Admin</h3>
+      <p class="tiny">Import players, edit packs, set sim rewards.</p>
+      <button class="btn" onclick="goto('info')">Info</button>
+    </div>
+  </div>
+</main>
+
+<main id="screen-store" class="hidden">
+  <div class="row" style="justify-content:space-between">
+    <h2>Store Packs</h2>
+    <button class="btn" onclick="goto('home')">Back</button>
+  </div>
+  <table class="table" id="packsTable">
+    <thead>
+      <tr><th>Key</th><th>Title</th><th>Price</th><th>Min</th><th>Max</th><th>Cards</th><th>Rare</th><th>Source</th><th></th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</main>
+
+<main id="screen-mypacks" class="hidden">
+  <div class="row" style="justify-content:space-between">
+    <h2>My Packs</h2>
+    <button class="btn" onclick="goto('home')">Back</button>
+  </div>
+  <div id="mypackList"></div>
+</main>
+
+<main id="screen-club" class="hidden">
+  <div class="row" style="justify-content:space-between">
+    <h2>My Club</h2>
+    <button class="btn" onclick="goto('home')">Back</button>
+  </div>
+  <div id="clubList"></div>
+</main>
+
+<main id="screen-sim" class="hidden">
+  <div class="row" style="justify-content:space-between">
+    <h2>Match Simulator</h2>
+    <button class="btn" onclick="goto('home')">Back</button>
+  </div>
+  <div class="tile">
+    <div class="row">
+      <label>Difficulty</label>
+      <select id="simDiff" class="input" style="max-width:200px">
+        <option value="easy">Easy</option>
+        <option value="normal" selected>Normal</option>
+        <option value="hard">Hard</option>
+        <option value="legend">Legend</option>
+      </select>
+      <button class="btn good" onclick="runSim()">Simulate Match</button>
+    </div>
+    <p class="tiny" id="simHint"></p>
+    <div id="simResult"></div>
+  </div>
+</main>
+
+<main id="screen-info" class="hidden">
+  <div class="row" style="justify-content:space-between">
+    <h2>Info & Rosters</h2>
+    <button class="btn" onclick="goto('home')">Back</button>
+  </div>
+
+  <div class="tile">
+    <h3>Admin (PIN required)</h3>
+    <div class="row">
+      <input id="pinInput" class="input" style="max-width:160px" placeholder="PIN">
+      <button class="btn" onclick="enterAdmin()">Enter</button>
+      <span class="tiny">Default PIN: <b>2808</b></span>
+    </div>
+  </div>
+
+  <div class="tile hidden" id="adminPanel">
+    <h3>Admin: Packs, Leagues, Simulator Rewards</h3>
+    <div class="row">
+      <button class="btn" onclick="openModal('packsModal')">Edit Packs</button>
+      <button class="btn" onclick="openModal('leaguesModal')">Manage Leagues</button>
+      <button class="btn" onclick="openModal('simModal')">Simulator Rewards</button>
+    </div>
+    <hr class="sep"/>
+    <h4>Add players (JSON)</h4>
+    <div class="row">
+      <select id="leagueSelect" class="input" style="max-width:220px"></select>
+      <button class="btn" onclick="insertTemplate()">Template</button>
+      <button class="btn" onclick="exportAll()">Export all</button>
+    </div>
+    <textarea id="jsonBox" class="input" rows="7" placeholder='[{"name":"Name","ovr":82,"pos":"ST","club":"Club","league":"Premier League","nation":"England","tier":null}]'></textarea>
+    <div class="row">
+      <button class="btn good" onclick="importPlayers()">Import to League</button>
+    </div>
+  </div>
+
+  <div class="tile">
+    <h3>Save management</h3>
+    <div class="row">
+      <button class="btn" onclick="exportSave()">Export Save</button>
+      <button class="btn" onclick="importSave()">Import Save</button>
+      <button class="btn danger" onclick="hardReset()">Hard Reset</button>
+    </div>
+  </div>
+</main>
+
+<!-- Reveal Modal -->
+<div class="reveal" id="reveal">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div id="revealTitle" style="font-weight:800">You opened:</div>
+      <button class="btn" onclick="closeReveal()">Close</button>
+    </div>
+    <div id="revealList"></div>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+
+<!-- Edit Packs Modal -->
+<div class="modal" id="packsModal">
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Packs</h3><button class="btn" onclick="closeModal('packsModal')">Close</button></div>
+    <table class="table">
+      <thead><tr><th>Key</th><th>Title</th><th>Price</th><th>Min</th><th>Max</th><th>Cards</th><th>Rare</th><th>Source</th></tr></thead>
+      <tbody id="packsAdminBody"></tbody>
+    </table>
+    <div class="row"><button class="btn" onclick="addPack()">Add Pack</button><button class="btn good" onclick="savePacks()">Save Packs</button></div>
+  </div>
+</div>
+
+<!-- Manage Leagues Modal -->
+<div class="modal" id="leaguesModal">
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Leagues</h3><button class="btn" onclick="closeModal('leaguesModal')">Close</button></div>
+    <table class="table" id="leaguesTable">
+      <thead><tr><th>Key</th><th>Title</th><th>Actions</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row">
+      <input class="input" id="newLeagueKey" placeholder="key (e.g. saudi)" style="max-width:180px">
+      <input class="input" id="newLeagueTitle" placeholder="Title (Saudi Pro League)" style="max-width:280px">
+      <button class="btn" onclick="addLeague()">Add League</button>
+    </div>
+  </div>
+</div>
+
+<!-- Simulator Modal -->
+<div class="modal" id="simModal">
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h3>Simulator Reward Table</h3><button class="btn" onclick="closeModal('simModal')">Close</button></div>
+    <table class="table" id="simTable">
+      <thead><tr><th>Difficulty</th><th>Win (coins)</th><th>Draw (coins)</th><th>Loss (coins)</th><th>Pack (optional key)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row"><button class="btn good" onclick="saveSimRewards()">Save Rewards</button></div>
+  </div>
+</div>
+
+<nav class="bottom">
+  <button onclick="goto('home')" id="nav-home" class="active">Home</button>
+  <button onclick="goto('store')" id="nav-store">Store</button>
+  <button onclick="goto('mypacks')" id="nav-mypacks">My Packs</button>
+  <button onclick="goto('club')" id="nav-club">Club</button>
+  <button onclick="goto('sim')" id="nav-sim">Sim</button>
+  <button onclick="goto('info')" id="nav-info">Info</button>
+</nav>
+
+<script>
+// ---------- Utilities & Storage ----------
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+const store = {
+  load(){
+    const raw = localStorage.getItem('tfa_v41');
+    if(!raw){
+      const init = {
+        coins: 250000,
+        lastGift: 0,
+        club: [],
+        myPacks: [],
+        leagues: {
+          "premier":{"title":"Premier League","players":[]},
+          "laliga":{"title":"LaLiga","players":[]},
+          "bundesliga":{"title":"Bundesliga","players":[]},
+          "seriea":{"title":"Serie A","players":[]},
+          "ligue1":{"title":"Ligue 1","players":[]},
+          "icons":{"title":"Icons","players":[]},
+          "heroes":{"title":"Heroes","players":[]},
+          "fs":{"title":"Future Stars","players":[]}
+        },
+        packs: [
+          {key:"bronze",title:"Bronze (5)",price:500,min:50,max:64,cards:5,rare:1,source:"bronze"},
+          {key:"silver",title:"Silver (5)",price:2500,min:65,max:74,cards:5,rare:2,source:"silver"},
+          {key:"gold",title:"Gold (5)",price:6500,min:75,max:83,cards:5,rare:2,source:"gold"},
+          {key:"prem_gold",title:"Premium Gold (5)",price:9000,min:76,max:83,cards:5,rare:3,source:"all"},
+          {key:"rare_mega",title:"Rare Mega (5)",price:32000,min:80,max:90,cards:5,rare:4,source:"all"},
+          {key:"ultimate",title:"Ultimate (3)",price:110000,min:84,max:99,cards:3,rare:3,source:"all"},
+          {key:"hero",title:"Hero (3)",price:280000,min:85,max:99,cards:3,rare:3,source:"hero"},
+          {key:"icon",title:"Icon (3)",price:450000,min:88,max:99,cards:3,rare:3,source:"icon"},
+          {key:"fs_pack",title:"Future Stars (1)",price:50000,min:86,max:94,cards:1,rare:1,source:"fs"}
+        ],
+        simRewards:{
+          easy:{win:5000,draw:2500,loss:1000,pack:"bronze"},
+          normal:{win:12000,draw:6000,loss:2000,pack:"silver"},
+          hard:{win:30000,draw:12000,loss:4000,pack:"gold"},
+          legend:{win:60000,draw:24000,loss:8000,pack:"rare_mega"}
+        },
+        adminPin:"2808"
+      }
+      // Seed a few players (small sample)
+      const add = (lg, arr)=>init.leagues[lg].players.push(...arr);
+      add("premier", [
+        {name:"Bukayo Saka",ovr:86,pos:"RW",club:"Arsenal",league:"Premier League",nation:"England"},
+        {name:"Cole Palmer",ovr:84,pos:"RW",club:"Chelsea",league:"Premier League",nation:"England"},
+        {name:"Erling Haaland",ovr:91,pos:"ST",club:"Manchester City",league:"Premier League",nation:"Norway"},
+        {name:"Virgil van Dijk",ovr:89,pos:"CB",club:"Liverpool",league:"Premier League",nation:"Netherlands"},
+        {name:"Mo Salah",ovr:89,pos:"RW",club:"Liverpool",league:"Premier League",nation:"Egypt"}
+      ]);
+      add("laliga", [
+        {name:"Lamine Yamal",ovr:90,pos:"RW",club:"Barcelona",league:"LaLiga",nation:"Spain",type:"FS",tier:"fs",value:210000},
+        {name:"Jude Bellingham",ovr:93,pos:"CM",club:"Real Madrid",league:"LaLiga",nation:"England",type:"FS",tier:"fs",value:500000},
+        {name:"Ferran Torres",ovr:81,pos:"LW",club:"Barcelona",league:"LaLiga",nation:"Spain"}
+      ]);
+      add("icons",[
+        {name:"Thierry Henry",ovr:95,pos:"ST",club:"Icons",league:"Icons",nation:"France",tier:"icon",value:112500},
+        {name:"Ronaldo Nazário",ovr:97,pos:"ST",club:"Icons",league:"Icons",nation:"Brazil",tier:"icon",value:250000}
+      ]);
+      add("heroes",[
+        {name:"Mario Gómez",ovr:89,pos:"ST",club:"Heroes",league:"Heroes",nation:"Germany",tier:"hero",value:60000}
+      ]);
+      add("fs",[
+        {name:"Endrick",ovr:89,pos:"ST",club:"Real Madrid",league:"LaLiga",nation:"Brazil",type:"FS",tier:"fs",value:200000}
+      ]);
+      localStorage.setItem('tfa_v41', JSON.stringify(init));
+      return init;
+    }
+    return JSON.parse(raw);
+  },
+  save(){ localStorage.setItem('tfa_v41', JSON.stringify(state)); }
+};
+
+let state = store.load();
+
+// ---------- Economy quick-sell table ----------
+function quickSellValue(player){
+  if(typeof player.value==='number') return player.value;
+  const r = player.ovr;
+  if(r<=64) return 100;
+  if(r<=74) return 200;
+  if(r<=79) return 350;
+  if(r<=82) return 750;
+  if(r<=84) return 2000;
+  if(r===85) return 2500;
+  if(r===86) return 3000;
+  if(r===87) return 5000;
+  if(r===88) return 8000;
+  if(r===89) return 12000;
+  if(r===90) return 18000;
+  if(r===91) return 25000;
+  if(r===92) return 30000;
+  if(r===93) return 50000;
+  if(r===94) return 75000;
+  if(r===95) return 90000;
+  if(r===96) return 100000;
+  if(r===97) return 200000;
+  return 250000;
+}
+
+// ---------- UI Refresh ----------
+function refreshCoins(){ $('#coinSpan').textContent = state.coins.toLocaleString(); }
+function refreshCounts(){ $('#myPacksCount').textContent = state.myPacks.length; }
+
+function renderPacks(){
+  const tbody = $('#packsTable tbody'); tbody.innerHTML='';
+  state.packs.forEach(p=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${p.key}</td><td>${p.title}</td><td>${p.price.toLocaleString()}</td>
+      <td>${p.min}</td><td>${p.max}</td><td>${p.cards}</td><td>${p.rare}</td><td>${p.source}</td>
+      <td><button class="btn small" onclick="buyPack('${p.key}')">Buy</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderMyPacks(){
+  const c = $('#mypackList'); c.innerHTML='';
+  if(state.myPacks.length===0){ c.innerHTML = '<p class="tiny">No packs waiting.</p>'; return; }
+  state.myPacks.forEach((k,i)=>{
+    const def = state.packs.find(p=>p.key===k);
+    const div = document.createElement('div');
+    div.className='card';
+    div.innerHTML = `<div class="row" style="justify-content:space-between"><div><b>${def?def.title:k}</b></div>
+    <div class="row"><button class="btn" onclick="openQueued(${i})">Open</button>
+    <button class="btn danger" onclick="discardQueued(${i})">Discard</button></div></div>`;
+    c.appendChild(div);
+  });
+}
+
+function renderClub(){
+  const c = $('#clubList'); c.innerHTML='';
+  if(state.club.length===0){ c.innerHTML='<p class="tiny">No players yet.</p>'; return; }
+  state.club.forEach((pl,idx)=>{
+    c.appendChild(playerCard(pl, ()=>{ quickSell(idx); }));
+  });
+}
+
+function playerCard(pl, onQuick){
+  const div = document.createElement('div');
+  div.className = 'card';
+  const rareClr = (pl.tier==='icon'?'icon':pl.tier==='hero'?'hero':pl.tier==='fs'?'fs':
+    pl.ovr>=84?'gold':pl.ovr>=75?'gold':'silver');
+  const worth = quickSellValue(pl);
+  const flag = countryFlag(pl.nation);
+  div.innerHTML = `<div class="row" style="justify-content:space-between">
+    <div><div class="tiny">OVR</div><div style="font-size:22px;font-weight:800">${pl.ovr}</div></div>
+    <div class="name" style="flex:1">${pl.name}${pl.type?` <span class="badge">${pl.type}</span>`:''}</div>
+    <div class="tiny">Worth</div><div style="font-weight:800">${worth.toLocaleString()}</div>
+  </div>
+  <div class="tagrow">
+    <span class="badge">${pl.pos}</span>
+    <span class="badge">${flag} ${pl.nation}</span>
+    <span class="badge">🏟️ ${pl.club}</span>
+    <span class="badge">${pl.league||''}</span>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn danger" onclick="(${onQuick})( )">Quick Sell</button></div>`;
+  return div;
+}
+
+function countryFlag(n){
+  if(!n) return '🏳️';
+  const map = {
+    "England":"🇬🇧","Wales":"🏴","Scotland":"🏴","Northern Ireland":"🇬🇧",
+    "Brazil":"🇧🇷","Spain":"🇪🇸","France":"🇫🇷","Germany":"🇩🇪","Italy":"🇮🇹","Netherlands":"🇳🇱",
+    "Norway":"🇳🇴","Egypt":"🇪🇬","Argentina":"🇦🇷","Portugal":"🇵🇹","Belgium":"🇧🇪","Japan":"🇯🇵",
+    "Sweden":"🇸🇪","Mexico":"🇲🇽","Uruguay":"🇺🇾","Colombia":"🇨🇴","Ecuador":"🇪🇨","Guinea":"🇬🇳"
+  };
+  return map[n] || '🏳️';
+}
+
+// ---------- Navigation ----------
+function goto(scr){
+  ['home','store','mypacks','club','sim','info'].forEach(k=>{
+    $('#screen-'+k).classList.toggle('hidden',k!==scr);
+    $('#nav-'+k).classList.toggle('active',k===scr);
+  });
+  if(scr==='store') renderPacks();
+  if(scr==='mypacks') renderMyPacks();
+  if(scr==='club') renderClub();
+  if(scr==='sim') updateSimHint();
+}
+refreshCoins(); refreshCounts();
+
+// ---------- Daily gift ----------
+$('#giftBtn').addEventListener('click', ()=>{
+  const now = Date.now();
+  if(now - state.lastGift < 20*60*60*1000){ alert('Daily gift available every 20 hours.'); return; }
+  state.lastGift = now; state.coins += 100000; store.save(); refreshCoins();
+});
+
+// ---------- Buying & Opening ----------
+function buyPack(key){
+  const p = state.packs.find(x=>x.key===key);
+  if(!p) return;
+  if(state.coins < p.price){ alert('Not enough coins.'); return; }
+  state.coins -= p.price;
+  state.myPacks.push(p.key);
+  store.save(); refreshCoins(); refreshCounts(); renderMyPacks();
+}
+
+function openQueued(i){
+  const key = state.myPacks[i];
+  state.myPacks.splice(i,1);
+  refreshCounts(); store.save();
+  openPack(key);
+}
+
+function discardQueued(i){
+  state.myPacks.splice(i,1); refreshCounts(); store.save(); renderMyPacks();
+}
+
+function openPack(key){
+  const p = state.packs.find(x=>x.key===key);
+  const pulled = drawCards(p);
+  // add to club
+  state.club.push(...pulled);
+  store.save(); renderClub();
+  // reveal
+  flashBySource(p.source);
+  $('#revealTitle').textContent = 'You opened: '+p.title;
+  const list = $('#revealList'); list.innerHTML='';
+  pulled.forEach(pl=>{
+    const worth = quickSellValue(pl);
+    const wrap = document.createElement('div');
+    wrap.className='card';
+    wrap.innerHTML = `<div style="font-size:28px;font-weight:900">${pl.ovr}</div>
+      <div class="name">${pl.name}${pl.type?` (${pl.type})`:''}</div>
+      <div class="tagrow">
+        <span class="badge">${pl.pos}</span>
+        <span class="badge">${countryFlag(pl.nation)} ${pl.nation}</span>
+        <span class="badge">🏟️ ${pl.club}</span>
+        <span class="badge">${pl.league||''}</span>
+        <span class="badge">💰 ${worth.toLocaleString()}</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn danger" onclick="quickSellFromReveal('${pl.name}', ${pl.ovr})">Quick Sell</button>
+      </div>`;
+    list.appendChild(wrap);
+  });
+  $('#reveal').classList.add('on');
+}
+
+function closeReveal(){ $('#reveal').classList.remove('on'); }
+function flashBySource(src){
+  const f = $('#flash');
+  const cls = {bronze:'bronze',silver:'silver',gold:'gold',icon:'icon',hero:'hero',fs:'fs'}[src] || 'gold';
+  f.className = 'flash '+cls+' on';
+  setTimeout(()=>f.classList.remove('on'), 350);
+}
+
+function quickSellFromReveal(name,ovr){
+  const idx = state.club.findIndex(p=>p.name===name && p.ovr===ovr);
+  if(idx>=0) quickSell(idx);
+}
+
+function quickSell(idx){
+  const pl = state.club[idx];
+  const v = quickSellValue(pl);
+  state.coins += v;
+  state.club.splice(idx,1);
+  store.save(); refreshCoins(); renderClub();
+}
+
+// ---------- Draw logic ----------
+function poolBySource(src){
+  const all = [];
+  const push = k=>{ if(state.leagues[k]) all.push(...state.leagues[k].players); };
+  if(src==='bronze'||src==='silver'||src==='gold'||src==='all'){
+    // any non-specials from all football leagues
+    ['premier','laliga','bundesliga','seriea','ligue1'].forEach(push);
+  }
+  if(src==='icon') push('icons');
+  if(src==='hero') push('heroes');
+  if(src==='fs') push('fs');
+  return all;
+}
+function drawCards(pack){
+  const pool = poolBySource(pack.source).filter(p=>p.ovr>=pack.min && p.ovr<=pack.max);
+  const out = [];
+  for(let i=0;i<pack.cards;i++){
+    out.push(pool[Math.floor(Math.random()*pool.length)]||{name:"Reserve GK",ovr:60,pos:"GK",club:"FC Nowhere",league:"Nowhere",nation:"-"});
+  }
+  return JSON.parse(JSON.stringify(out)); // clone
+}
+
+// ---------- Admin ----------
+function enterAdmin(){
+  const pin = $('#pinInput').value.trim();
+  if(pin===state.adminPin){
+    $('#adminPanel').classList.remove('hidden');
+    hydrateAdmin();
+  }else alert('Wrong PIN.');
+}
+function hydrateAdmin(){
+  // leagues select
+  const sel = $('#leagueSelect'); sel.innerHTML='';
+  Object.keys(state.leagues).forEach(k=>{
+    const o = document.createElement('option'); o.value=k; o.textContent=state.leagues[k].title; sel.appendChild(o);
+  });
+  // packs table
+  const body = $('#packsAdminBody'); body.innerHTML='';
+  state.packs.forEach((p,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><input class="input small" value="${p.key}" data-k="key" data-i="${i}"></td>
+      <td><input class="input small" value="${p.title}" data-k="title" data-i="${i}"></td>
+      <td><input type="number" class="input small" value="${p.price}" data-k="price" data-i="${i}"></td>
+      <td><input type="number" class="input small" value="${p.min}" data-k="min" data-i="${i}"></td>
+      <td><input type="number" class="input small" value="${p.max}" data-k="max" data-i="${i}"></td>
+      <td><input type="number" class="input small" value="${p.cards}" data-k="cards" data-i="${i}"></td>
+      <td><input type="number" class="input small" value="${p.rare}" data-k="rare" data-i="${i}"></td>
+      <td><input class="input small" value="${p.source}" data-k="source" data-i="${i}"></td>`;
+    body.appendChild(tr);
+  });
+  // leagues modal table
+  const lt = $('#leaguesTable tbody'); lt.innerHTML='';
+  Object.entries(state.leagues).forEach(([k,v])=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${k}</td><td><input class="input small" value="${v.title}" onchange="state.leagues['${k}'].title=this.value;store.save()" /></td>
+    <td><button class="btn danger small" onclick="delLeague('${k}')">Del</button></td>`;
+    lt.appendChild(tr);
+  });
+  // sim table
+  const st = $('#simTable tbody'); st.innerHTML='';
+  ['easy','normal','hard','legend'].forEach(d=>{
+    const r = state.simRewards[d];
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${d}</td>
+      <td><input type="number" class="input small" value="${r.win}" data-s="${d}" data-k="win"></td>
+      <td><input type="number" class="input small" value="${r.draw}" data-s="${d}" data-k="draw"></td>
+      <td><input type="number" class="input small" value="${r.loss}" data-s="${d}" data-k="loss"></td>
+      <td><input class="input small" value="${r.pack||''}" data-s="${d}" data-k="pack"></td>`;
+    st.appendChild(tr);
+  });
+}
+function addPack(){
+  state.packs.push({key:"new_pack",title:"New Pack",price:1000,min:50,max:99,cards:5,rare:1,source:"all"});
+  hydrateAdmin();
+}
+function savePacks(){
+  // read back from inputs
+  $$('#packsAdminBody input').forEach(inp=>{
+    const i = +inp.dataset.i; const k = inp.dataset.k;
+    let val = inp.value; if(['price','min','max','cards','rare'].includes(k)) val = +val;
+    state.packs[i][k]=val;
+  });
+  store.save(); renderPacks(); hydrateAdmin();
+}
+function addLeague(){
+  const k = $('#newLeagueKey').value.trim(); const t = $('#newLeagueTitle').value.trim();
+  if(!k||!t) return;
+  if(state.leagues[k]) return alert('Key exists');
+  state.leagues[k]={title:t,players:[]}; store.save(); hydrateAdmin();
+}
+function delLeague(k){
+  if(!confirm('Delete league '+k+'?')) return;
+  delete state.leagues[k]; store.save(); hydrateAdmin();
+}
+function insertTemplate(){
+  $('#jsonBox').value = JSON.stringify([{name:"New Player",ovr:80,pos:"ST",club:"Demo FC",league:state.leagues[$('#leagueSelect').value].title,nation:"England"}],null,2);
+}
+function importPlayers(){
+  try{
+    const arr = JSON.parse($('#jsonBox').value);
+    const key = $('#leagueSelect').value;
+    state.leagues[key].players.push(...arr);
+    store.save();
+    alert('Imported '+arr.length+' players to '+state.leagues[key].title);
+  }catch(e){ alert('Invalid JSON'); }
+}
+function exportAll(){
+  const blob = new Blob([JSON.stringify(state.leagues,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'leagues_export.json'; a.click();
+}
+function exportSave(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tfa_save.json'; a.click();
+}
+function importSave(){
+  const inp = document.createElement('input'); inp.type='file'; inp.accept='application/json';
+  inp.onchange = ()=>{
+    const f = inp.files[0]; const r = new FileReader(); r.onload = ()=>{
+      try{ state = JSON.parse(r.result); store.save(); location.reload(); }catch(e){ alert('Invalid save'); }
+    }; r.readAsText(f);
+  };
+  inp.click();
+}
+function hardReset(){
+  if(confirm('Reset all progress?')){ localStorage.removeItem('tfa_v41'); location.reload(); }
+}
+
+// ---------- Simulator ----------
+function updateSimHint(){
+  const d = $('#simDiff').value; const r = state.simRewards[d];
+  $('#simHint').textContent = `Rewards — Win: ${r.win.toLocaleString()} | Draw: ${r.draw.toLocaleString()} | Loss: ${r.loss.toLocaleString()}${r.pack?` | Pack: ${r.pack}`:''}`;
+}
+$('#simDiff').addEventListener('change', updateSimHint);
+updateSimHint();
+
+function runSim(){
+  const d = $('#simDiff').value; const r = state.simRewards[d];
+  const roll = Math.random();
+  let outcome = 'loss'; if(roll>0.7) outcome='win'; else if(roll>0.4) outcome='draw';
+  let coins = r[outcome]; state.coins += coins;
+  if(r.pack && outcome==='win') state.myPacks.push(r.pack);
+  store.save(); refreshCoins(); refreshCounts(); renderMyPacks();
+  $('#simResult').innerHTML = `<div class="card">Result: <b>${outcome.toUpperCase()}</b> — Coins +${coins.toLocaleString()}${(r.pack&&outcome==='win')?` • Pack added: ${r.pack}`:''}</div>`;
+}
+
+// ---------- Modal helpers ----------
+function openModal(id){ $('#'+id).classList.add('on'); }
+function closeModal(id){ $('#'+id).classList.remove('on'); }
+
+// Init default screen
+renderPacks();
+</script>
+</body>
+</html>
